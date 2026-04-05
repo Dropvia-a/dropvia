@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DropVia — Curated Finds</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0A0A0A;
+  --surface:#111111;
+  --surface2:#1A1A1A;
+  --border:#2A2A2A;
+  --cyan:#00D4C8;
+  --green:#00E676;
+  --cyan-dim:rgba(0,212,200,0.12);
+  --green-dim:rgba(0,230,118,0.1);
+  --white:#F5F5F5;
+  --muted:#888;
+  --text:#E8E8E8;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+
+/* TOPBAR */
+.topbar{background:var(--cyan);color:#000;text-align:center;padding:9px;font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase}
+
+/* NAV */
+nav{background:var(--surface);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 40px;height:68px;position:sticky;top:0;z-index:999}
+.logo{font-family:'Space Grotesk',sans-serif;font-size:26px;font-weight:700;letter-spacing:-1px;color:var(--white);text-decoration:none}
+.logo .dot{color:var(--cyan)}.logo .via{color:var(--green)}
+.nav-links{display:flex;gap:28px;list-style:none}
+.nav-links a{font-size:13px;font-weight:600;color:var(--muted);text-decoration:none;letter-spacing:.3px;transition:color .2s}
+.nav-links a:hover{color:var(--cyan)}
+.nav-right{display:flex;align-items:center;gap:12px}
+.search-bar{background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:9px 16px;font-size:13px;color:var(--text);font-family:'Inter',sans-serif;width:240px;outline:none;transition:border-color .2s}
+.search-bar:focus{border-color:var(--cyan)}
+.search-bar::placeholder{color:var(--muted)}
+.cart-btn{background:var(--cyan);color:#000;border:none;border-radius:8px;padding:10px 22px;font-size:13px;font-weight:700;cursor:pointer;font-family:'Inter',sans-serif;transition:opacity .2s}
+.cart-btn:hover{opacity:.85}
+
+/* HERO */
+.hero{background:var(--surface);border-bottom:1px solid var(--border);display:grid;grid-template-columns:1fr 460px;min-height:500px;overflow:hidden}
+.hero-left{padding:72px 56px;display:flex;flex-direction:column;justify-content:center;gap:22px}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--cyan)}
+.eyebrow-dot{width:7px;height:7px;background:var(--green);border-radius:50%;display:inline-block;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+.hero h1{font-family:'Space Grotesk',sans-serif;font-size:clamp(38px,5vw,62px);font-weight:700;line-height:1.04;letter-spacing:-2.5px;color:var(--white)}
+.hero h1 .cy{color:var(--cyan)}.hero h1 .gr{color:var(--green)}
+.hero-sub{font-size:15px;font-weight:400;color:var(--muted);line-height:1.75;max-width:420px}
+.hero-ctas{display:flex;gap:12px;margin-top:4px}
+.btn-cyan{background:var(--cyan);color:#000;border:none;border-radius:8px;padding:14px 30px;font-size:14px;font-weight:700;cursor:pointer;font-family:'Inter',sans-serif;transition:opacity .2s}
+.btn-cyan:hover{opacity:.85}
+.btn-ghost{background:transparent;color:var(--white);border:1px solid var(--border);border-radius:8px;padding:14px 30px;font-size:14px;font-weight:700;cursor:pointer;font-family:'Inter',sans-serif;transition:border-color .2s,color .2s}
+.btn-ghost:hover{border-color:var(--cyan);color:var(--cyan)}
+.hero-stats{display:flex;gap:32px;margin-top:6px;padding-top:24px;border-top:1px solid var(--border)}
+.stat-num{font-family:'Space Grotesk',sans-serif;font-size:24px;font-weight:700;color:var(--white)}
+.stat-num span{color:var(--cyan)}
+.stat-label{font-size:11px;color:var(--muted);font-weight:600;letter-spacing:.5px;text-transform:uppercase;margin-top:2px}
+.hero-right{background:var(--surface2);border-left:1px solid var(--border);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.hero-gfx{display:flex;flex-direction:column;align-items:center;gap:16px;position:relative;z-index:2}
+.hero-img-box{width:220px;height:280px;background:var(--surface);border:1px solid var(--border);border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:80px;transition:transform .3s}
+.hero-img-box:hover{transform:scale(1.03)}
+.hero-tag-pill{background:var(--cyan-dim);border:1px solid var(--cyan);color:var(--cyan);border-radius:20px;padding:6px 18px;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase}
+.glow-ring{position:absolute;width:320px;height:320px;border:1px solid rgba(0,212,200,.08);border-radius:50%;top:50%;left:50%;transform:translate(-50%,-50%);animation:spin 20s linear infinite}
+.glow-ring2{position:absolute;width:460px;height:460px;border:1px solid rgba(0,230,118,.05);border-radius:50%;top:50%;left:50%;transform:translate(-50%,-50%);animation:spin 30s linear infinite reverse}
+@keyframes spin{from{transform:translate(-50%,-50%) rotate(0deg)}to{transform:translate(-50%,-50%) rotate(360deg)}}
+
+/* TRUST BAR */
+.trust-bar{background:var(--surface);border-bottom:1px solid var(--border);display:flex}
+.trust-item{flex:1;display:flex;align-items:center;justify-content:center;gap:10px;padding:15px 12px;border-right:1px solid var(--border);font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}
+.trust-item:last-child{border-right:none}
+.trust-dot{width:8px;height:8px;border-radius:50%;background:var(--green);flex-shrink:0}
+
+/* LAYOUT */
+.wrap{max-width:1240px;margin:0 auto;padding:56px 40px}
+.section-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px}
+.section-title{font-family:'Space Grotesk',sans-serif;font-size:26px;font-weight:700;color:var(--white);letter-spacing:-.5px;display:flex;align-items:center;gap:10px}
+.title-bar{width:4px;height:24px;background:var(--cyan);border-radius:2px}
+.see-all{font-size:12px;font-weight:700;color:var(--cyan);text-decoration:none;letter-spacing:.5px;text-transform:uppercase;cursor:pointer;transition:opacity .2s}
+.see-all:hover{opacity:.7}
+
+/* CATEGORIES */
+.cat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.cat-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:28px 16px;text-align:center;cursor:pointer;transition:border-color .2s,background .2s,transform .2s}
+.cat-card:hover{border-color:var(--cyan);background:var(--cyan-dim);transform:translateY(-3px)}
+.cat-icon{font-size:36px;margin-bottom:12px;display:block}
+.cat-name{font-weight:700;font-size:14px;color:var(--white);margin-bottom:4px}
+.cat-count{font-size:11px;font-weight:600;color:var(--muted)}
+
+/* DEAL BANNER */
+.deal-banner{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:44px 52px;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;margin:16px 0}
+.deal-label{font-size:11px;font-weight:700;color:var(--green);letter-spacing:2px;text-transform:uppercase;margin-bottom:10px}
+.deal-title{font-family:'Space Grotesk',sans-serif;font-size:36px;font-weight:700;color:var(--white);letter-spacing:-1px;line-height:1.1;margin-bottom:14px}
+.deal-sub{font-size:14px;color:var(--muted);line-height:1.65;margin-bottom:28px}
+.deal-right{background:var(--surface2);border-radius:14px;height:180px;display:flex;align-items:center;justify-content:center;font-size:80px;border:1px solid var(--border)}
+
+/* PROMO STRIP */
+.promo-strip{background:var(--green);color:#000;text-align:center;padding:13px 16px;font-size:13px;font-weight:700;letter-spacing:.3px}
+
+/* PRODUCTS */
+.product-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.product-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;overflow:hidden;cursor:pointer;transition:border-color .25s,transform .25s}
+.product-card:hover{border-color:var(--cyan);transform:translateY(-5px)}
+.product-img{height:190px;background:var(--surface2);display:flex;align-items:center;justify-content:center;font-size:64px;position:relative}
+.badge{position:absolute;top:12px;left:12px;font-size:10px;font-weight:700;padding:4px 10px;border-radius:5px;text-transform:uppercase;letter-spacing:.8px}
+.badge-hot{background:var(--cyan);color:#000}
+.badge-new{background:var(--green);color:#000}
+.badge-sale{background:#FF6B35;color:#fff}
+.product-info{padding:16px}
+.product-cat{font-size:10px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:5px}
+.product-name{font-weight:700;font-size:13px;color:var(--white);line-height:1.45;margin-bottom:12px}
+.price-row{display:flex;align-items:center;justify-content:space-between}
+.price{font-family:'Space Grotesk',sans-serif;font-size:19px;font-weight:700;color:var(--cyan)}
+.old-price{font-size:11px;color:var(--muted);text-decoration:line-through;margin-left:6px;font-weight:600}
+.add-btn{background:var(--surface2);color:var(--green);border:1px solid var(--border);border-radius:7px;width:34px;height:34px;font-size:20px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .2s,border-color .2s;font-family:'Inter',sans-serif}
+.add-btn:hover{background:var(--green-dim);border-color:var(--green)}
+
+/* FOOTER */
+footer{background:var(--surface);border-top:1px solid var(--border);padding:56px 40px 28px}
+.footer-inner{max-width:1240px;margin:0 auto}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;margin-bottom:48px}
+.footer-logo{font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:700;color:var(--white);margin-bottom:12px}
+.footer-logo .dot{color:var(--cyan)}.footer-logo .via{color:var(--green)}
+.footer-desc{font-size:13px;color:var(--muted);line-height:1.75;font-weight:500;max-width:240px}
+.footer-col h4{font-size:10px;font-weight:700;color:#555;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:16px}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+.footer-col li{font-size:13px;font-weight:600;color:#555;cursor:pointer;transition:color .2s}
+.footer-col li:hover{color:var(--cyan)}
+.footer-bottom{border-top:1px solid var(--border);padding-top:22px;display:flex;justify-content:space-between;font-size:11px;font-weight:700;color:#444;text-transform:uppercase;letter-spacing:.5px}
+
+/* CART DRAWER */
+.cart-overlay{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:1000;display:none;align-items:flex-start;justify-content:flex-end}
+.cart-overlay.open{display:flex}
+.cart-drawer{background:var(--surface);border-left:1px solid var(--border);width:360px;height:100vh;padding:28px;overflow-y:auto;display:flex;flex-direction:column;gap:20px}
+.cart-header{display:flex;align-items:center;justify-content:space-between}
+.cart-title{font-family:'Space Grotesk',sans-serif;font-size:20px;font-weight:700;color:var(--white)}
+.cart-close{background:var(--surface2);border:1px solid var(--border);color:var(--text);border-radius:6px;width:32px;height:32px;cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center}
+.cart-empty{text-align:center;color:var(--muted);font-size:14px;font-weight:600;padding:40px 0}
+.cart-items{display:flex;flex-direction:column;gap:14px;flex:1}
+.cart-item{background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:14px;display:flex;gap:12px;align-items:center}
+.cart-item-icon{font-size:28px;width:44px;height:44px;display:flex;align-items:center;justify-content:center;background:var(--surface);border-radius:8px;flex-shrink:0}
+.cart-item-info{flex:1}
+.cart-item-name{font-size:12px;font-weight:700;color:var(--white);line-height:1.4;margin-bottom:4px}
+.cart-item-price{font-size:14px;font-weight:700;color:var(--cyan)}
+.cart-remove{background:none;border:none;color:var(--muted);cursor:pointer;font-size:16px;padding:2px 6px;border-radius:4px;transition:color .2s}
+.cart-remove:hover{color:#FF6B35}
+.cart-footer{border-top:1px solid var(--border);padding-top:18px}
+.cart-total{display:flex;justify-content:space-between;font-size:15px;font-weight:700;color:var(--white);margin-bottom:14px}
+.cart-total span:last-child{color:var(--cyan)}
+.checkout-btn{width:100%;background:var(--cyan);color:#000;border:none;border-radius:8px;padding:14px;font-size:14px;font-weight:700;cursor:pointer;font-family:'Inter',sans-serif;transition:opacity .2s}
+.checkout-btn:hover{opacity:.85}
+
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr}.hero-right{display:none}
+  .cat-grid{grid-template-columns:repeat(2,1fr)}
+  .product-grid{grid-template-columns:repeat(2,1fr)}
+  .deal-banner{grid-template-columns:1fr}.deal-right{display:none}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  nav{padding:0 20px}.wrap{padding:40px 20px}
+  .nav-links{display:none}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">FREE SHIPPING on orders $49+ &nbsp;|&nbsp; Use code DROPVIA20 for 20% off your first order</div>
+
+<nav>
+  <a class="logo" href="#">Drop<span class="dot">.</span><span class="via">Via</span></a>
+  <ul class="nav-links">
+    <li><a href="#shop">Shop</a></li>
+    <li><a href="#categories">Categories</a></li>
+    <li><a href="#deals">Deals</a></li>
+    <li><a href="#footer">About</a></li>
+  </ul>
+  <div class="nav-right">
+    <input class="search-bar" placeholder="Search products..." type="text" id="searchInput" oninput="filterProducts(this.value)"/>
+    <button class="cart-btn" onclick="toggleCart()">Cart (<span id="cart-count">0</span>)</button>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow"><span class="eyebrow-dot"></span> New Arrivals — Spring 2026</div>
+    <h1>Shop <span class="cy">smarter.</span><br>Deliver <span class="gr">faster.</span></h1>
+    <p class="hero-sub">Handpicked products from around the world — tech, home, style & lifestyle — shipped straight to your door with zero hassle.</p>
+    <div class="hero-ctas">
+      <button class="btn-cyan" onclick="document.getElementById('shop').scrollIntoView({behavior:'smooth'})">Shop Now</button>
+      <button class="btn-ghost" onclick="document.getElementById('deals').scrollIntoView({behavior:'smooth'})">View Deals</button>
+    </div>
+    <div class="hero-stats">
+      <div><div class="stat-num">500<span>+</span></div><div class="stat-label">Products</div></div>
+      <div><div class="stat-num">48<span>h</span></div><div class="stat-label">Avg. Delivery</div></div>
+      <div><div class="stat-num">4.8<span>★</span></div><div class="stat-label">Rating</div></div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="glow-ring"></div>
+    <div class="glow-ring2"></div>
+    <div class="hero-gfx">
+      <div class="hero-tag-pill">Trending Now</div>
+      <div class="hero-img-box">🛍</div>
+    </div>
+  </div>
+</div>
+
+<div class="trust-bar">
+  <div class="trust-item"><span class="trust-dot"></span>Fast Worldwide Shipping</div>
+  <div class="trust-item"><span class="trust-dot"></span>Secure Checkout</div>
+  <div class="trust-item"><span class="trust-dot"></span>30-Day Returns</div>
+  <div class="trust-item"><span class="trust-dot"></span>24/7 Support</div>
+</div>
+
+<div class="wrap" id="categories">
+  <div class="section-header">
+    <div class="section-title"><span class="title-bar"></span>Shop by Category</div>
+    <a class="see-all" href="#shop">View all →</a>
+  </div>
+  <div class="cat-grid">
+    <div class="cat-card" onclick="filterByCategory('Tech')"><span class="cat-icon">📱</span><div class="cat-name">Tech & Gadgets</div><div class="cat-count">142 products</div></div>
+    <div class="cat-card" onclick="filterByCategory('Home')"><span class="cat-icon">🏠</span><div class="cat-name">Home & Living</div><div class="cat-count">98 products</div></div>
+    <div class="cat-card" onclick="filterByCategory('Fashion')"><span class="cat-icon">👗</span><div class="cat-name">Fashion & Style</div><div class="cat-count">215 products</div></div>
+    <div class="cat-card" onclick="filterByCategory('Wellness')"><span class="cat-icon">🌿</span><div class="cat-name">Health & Wellness</div><div class="cat-count">77 products</div></div>
+  </div>
+
+  <div class="deal-banner" id="deals">
+    <div>
+      <div class="deal-label">Deal of the Week</div>
+      <div class="deal-title">Up to 40% off<br>Tech Essentials</div>
+      <p class="deal-sub">Limited stock. Don't miss out on our biggest tech sale of the season. New deals added every Monday.</p>
+      <button class="btn-cyan" onclick="filterByCategory('Tech')">Grab the Deal</button>
+    </div>
+    <div class="deal-right">⚡</div>
+  </div>
+</div>
+
+<div class="promo-strip">🔥 Flash Sale — Up to 40% off selected items — Ends Sunday midnight</div>
+
+<div class="wrap" id="shop">
+  <div class="section-header">
+    <div class="section-title"><span class="title-bar"></span>Featured Products</div>
+    <a class="see-all" onclick="resetFilter()">See all →</a>
+  </div>
+  <div class="product-grid" id="productGrid">
+    <div class="product-card" data-cat="Tech" data-name="Wireless Noise-Cancelling Headphones">
+      <div class="product-img">🎧<span class="badge badge-hot">Hot</span></div>
+      <div class="product-info">
+        <div class="product-cat">Tech</div>
+        <div class="product-name">Wireless Noise-Cancelling Headphones</div>
+        <div class="price-row"><span><span class="price">$49.99</span><span class="old-price">$79</span></span><button class="add-btn" onclick="addToCart('Wireless Headphones','$49.99','🎧',event)">+</button></div>
+      </div>
+    </div>
+    <div class="product-card" data-cat="Home" data-name="Smart LED Mood Lamp">
+      <div class="product-img">💡<span class="badge badge-new">New</span></div>
+      <div class="product-info">
+        <div class="product-cat">Home</div>
+        <div class="product-name">Smart LED Mood Lamp</div>
+        <div class="price-row"><span><span class="price">$24.99</span></span><button class="add-btn" onclick="addToCart('Smart LED Mood Lamp','$24.99','💡',event)">+</button></div>
+      </div>
+    </div>
+    <div class="product-card" data-cat="Tech" data-name="Minimalist Smart Watch">
+      <div class="product-img">⌚<span class="badge badge-sale">Sale</span></div>
+      <div class="product-info">
+        <div class="product-cat">Tech</div>
+        <div class="product-name">Minimalist Smart Watch</div>
+        <div class="price-row"><span><span class="price">$39.99</span><span class="old-price">$65</span></span><button class="add-btn" onclick="addToCart('Smart Watch','$39.99','⌚',event)">+</button></div>
+      </div>
+    </div>
+    <div class="product-card" data-cat="Wellness" data-name="Portable Diffuser & Aromatherapy Kit">
+      <div class="product-img">🌿</div>
+      <div class="product-info">
+        <div class="product-cat">Wellness</div>
+        <div class="product-name">Portable Diffuser & Aromatherapy Kit</div>
+        <div class="price-row"><span><span class="price">$29.99</span></span><button class="add-btn" onclick="addToCart('Aromatherapy Kit','$29.99','🌿',event)">+</button></div>
+      </div>
+    </div>
+    <div class="product-card" data-cat="Fashion" data-name="Minimalist Leather Wallet">
+      <div class="product-img">👜<span class="badge badge-new">New</span></div>
+      <div class="product-info">
+        <div class="product-cat">Fashion</div>
+        <div class="product-name">Minimalist Leather Wallet</div>
+        <div class="price-row"><span><span class="price">$19.99</span></span><button class="add-btn" onclick="addToCart('Leather Wallet','$19.99','👜',event)">+</button></div>
+      </div>
+    </div>
+    <div class="product-card" data-cat="Home" data-name="Portable Bluetooth Speaker">
+      <div class="product-img">🔊<span class="badge badge-hot">Hot</span></div>
+      <div class="product-info">
+        <div class="product-cat">Home</div>
+        <div class="product-name">Portable Bluetooth Speaker</div>
+        <div class="price-row"><span><span class="price">$34.99</span><span class="old-price">$55</span></span><button class="add-btn" onclick="addToCart('Bluetooth Speaker','$34.99','🔊',event)">+</button></div>
+      </div>
+    </div>
+    <div class="product-card" data-cat="Wellness" data-name="Posture Corrector Pro">
+      <div class="product-img">🧘<span class="badge badge-sale">Sale</span></div>
+      <div class="product-info">
+        <div class="product-cat">Wellness</div>
+        <div class="product-name">Posture Corrector Pro</div>
+        <div class="price-row"><span><span class="price">$22.99</span><span class="old-price">$40</span></span><button class="add-btn" onclick="addToCart('Posture Corrector','$22.99','🧘',event)">+</button></div>
+      </div>
+    </div>
+    <div class="product-card" data-cat="Tech" data-name="Magnetic Phone Mount">
+      <div class="product-img">🔌</div>
+      <div class="product-info">
+        <div class="product-cat">Tech</div>
+        <div class="product-name">Magnetic Wireless Phone Mount</div>
+        <div class="price-row"><span><span class="price">$17.99</span></span><button class="add-btn" onclick="addToCart('Phone Mount','$17.99','🔌',event)">+</button></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer id="footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">Drop<span class="dot">.</span><span class="via">Via</span></div>
+        <p class="footer-desc">Curated products shipped worldwide. We find the best stuff so you don't have to. Quality you can trust, prices you'll love.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Shop</h4>
+        <ul><li>New Arrivals</li><li>Best Sellers</li><li>On Sale</li><li>All Products</li></ul>
+      </div>
+      <div class="footer-col">
+        <h4>Support</h4>
+        <ul><li>Track Order</li><li>Returns</li><li>FAQ</li><li>Contact Us</li></ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul><li>About Us</li><li>Blog</li><li>Privacy Policy</li><li>Terms of Service</li></ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 DropVia. All rights reserved.</span>
+      <span>Made for curious shoppers worldwide</span>
+    </div>
+  </div>
+</footer>
+
+<!-- CART DRAWER -->
+<div class="cart-overlay" id="cartOverlay" onclick="closeCartOutside(event)">
+  <div class="cart-drawer">
+    <div class="cart-header">
+      <div class="cart-title">Your Cart</div>
+      <button class="cart-close" onclick="toggleCart()">✕</button>
+    </div>
+    <div class="cart-items" id="cartItems">
+      <div class="cart-empty" id="cartEmpty">Your cart is empty.<br>Start shopping above!</div>
+    </div>
+    <div class="cart-footer" id="cartFooter" style="display:none">
+      <div class="cart-total"><span>Total</span><span id="cartTotal">$0.00</span></div>
+      <button class="checkout-btn">Proceed to Checkout</button>
+    </div>
+  </div>
+</div>
+
+<script>
+let cart = [];
+
+function toggleCart() {
+  const overlay = document.getElementById('cartOverlay');
+  overlay.classList.toggle('open');
+}
+
+function closeCartOutside(e) {
+  if (e.target === document.getElementById('cartOverlay')) toggleCart();
+}
+
+function addToCart(name, price, icon, event) {
+  event.stopPropagation();
+  const existing = cart.find(i => i.name === name);
+  if (existing) {
+    existing.qty++;
+  } else {
+    cart.push({ name, price, icon, qty: 1 });
+  }
+  renderCart();
+  document.getElementById('cartOverlay').classList.add('open');
+}
+
+function removeFromCart(index) {
+  cart.splice(index, 1);
+  renderCart();
+}
+
+function renderCart() {
+  const itemsEl = document.getElementById('cartItems');
+  const emptyEl = document.getElementById('cartEmpty');
+  const footerEl = document.getElementById('cartFooter');
+  const countEl = document.getElementById('cart-count');
+
+  const totalItems = cart.reduce((s, i) => s + i.qty, 0);
+  countEl.textContent = totalItems;
+
+  if (cart.length === 0) {
+    emptyEl.style.display = 'block';
+    footerEl.style.display = 'none';
+    itemsEl.innerHTML = '';
+    itemsEl.appendChild(emptyEl);
+    return;
+  }
+
+  emptyEl.style.display = 'none';
+  footerEl.style.display = 'block';
+
+  let html = '';
+  let total = 0;
+  cart.forEach((item, i) => {
+    const p = parseFloat(item.price.replace('$', ''));
+    total += p * item.qty;
+    html += `<div class="cart-item">
+      <div class="cart-item-icon">${item.icon}</div>
+      <div class="cart-item-info">
+        <div class="cart-item-name">${item.name} ${item.qty > 1 ? 'x'+item.qty : ''}</div>
+        <div class="cart-item-price">${item.price}</div>
+      </div>
+      <button class="cart-remove" onclick="removeFromCart(${i})">✕</button>
+    </div>`;
+  });
+
+  itemsEl.innerHTML = html;
+  document.getElementById('cartTotal').textContent = '$' + total.toFixed(2);
+}
+
+function filterProducts(query) {
+  const cards = document.querySelectorAll('.product-card');
+  cards.forEach(card => {
+    const name = card.getAttribute('data-name').toLowerCase();
+    card.style.display = name.includes(query.toLowerCase()) ? 'block' : 'none';
+  });
+}
+
+function filterByCategory(cat) {
+  document.getElementById('shop').scrollIntoView({ behavior: 'smooth' });
+  const cards = document.querySelectorAll('.product-card');
+  cards.forEach(card => {
+    card.style.display = card.getAttribute('data-cat') === cat ? 'block' : 'none';
+  });
+}
+
+function resetFilter() {
+  const cards = document.querySelectorAll('.product-card');
+  cards.forEach(card => card.style.display = 'block');
+}
+</script>
+
+</body>
+</html>
